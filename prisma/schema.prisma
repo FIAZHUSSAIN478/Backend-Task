@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+  NURSE
+  PATIENT
+}
+
+model User {
+  user_id    String   @id @default(uuid())
+  full_name  String
+  email      String   @unique
+  password   String
+  role       Role
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  doctor  Doctor?
+  nurse   Nurse?
+  patient Patient?
+}
+
+model Department {
+  department_id String @id @default(uuid())
+  name           String
+  location       String
+  contact_phone  String
+
+  doctors Doctor[]
+  nurses  Nurse[]
+}
+
+model Doctor {
+  doctor_id            String @id @default(uuid())
+  full_name            String
+  specialization       String
+  years_of_experience  Int
+  contact_number       String
+
+  user_id       String @unique
+  department_id String
+
+  user       User       @relation(fields: [user_id], references: [user_id])
+  department Department @relation(fields: [department_id], references: [department_id])
+
+  treatments Treatment[]
+}
+
+model Nurse {
+  nurse_id       String @id @default(uuid())
+  name           String
+  shift_timing   String
+  contact_number String
+
+  user_id       String @unique
+  department_id String
+
+  user       User       @relation(fields: [user_id], references: [user_id])
+  department Department @relation(fields: [department_id], references: [department_id])
+
+  assignments NurseRoomAssignment[]
+}
+
+model Patient {
+  patient_id    String   @id @default(uuid())
+  name          String
+  date_of_birth DateTime
+  gender        String
+  address       String
+  phone_number  String
+
+  user_id String @unique
+
+  user User @relation(fields: [user_id], references: [user_id])
+
+  admissions Admission[]
+  bills      Bill[]
+  treatments Treatment[]
+}
+
+model Room {
+  room_number      String @id @default(uuid())
+  room_type        String
+  daily_charge_rate Float
+
+  admissions Admission[]
+  assignments NurseRoomAssignment[]
+}
+
+model Admission {
+  admission_id   String   @id @default(uuid())
+  admission_date DateTime
+  discharge_date DateTime?
+
+  patient_id  String
+  room_number String
+
+  patient Patient @relation(fields: [patient_id], references: [patient_id])
+  room    Room    @relation(fields: [room_number], references: [room_number])
+}
+
+model Treatment {
+  treatment_id            String   @id @default(uuid())
+  treatment_date          DateTime
+  diagnosis               String
+  prescribed_medication   String
+
+  doctor_id  String
+  patient_id String
+
+  doctor  Doctor  @relation(fields: [doctor_id], references: [doctor_id])
+  patient Patient @relation(fields: [patient_id], references: [patient_id])
+}
+
+model Bill {
+  bill_number    String   @id @default(uuid())
+  total_amount   Float
+  payment_status String
+  date_issued    DateTime
+
+  patient_id String
+
+  patient Patient @relation(fields: [patient_id], references: [patient_id])
+}
+
+model NurseRoomAssignment {
+  assignment_id String @id @default(uuid())
+
+  nurse_id    String
+  room_number String
+
+  nurse Nurse @relation(fields: [nurse_id], references: [nurse_id])
+  room  Room  @relation(fields: [room_number], references: [room_number])
+}

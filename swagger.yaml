@@ -1,0 +1,535 @@
+openapi: 3.0.0
+info:
+  title: Hospital Department API
+  version: 1.0.0
+  description: Node.js TypeScript API for the Hospital Department ERD.
+servers:
+  - url: http://localhost:5000
+security:
+  - bearerAuth: []
+paths:
+  /:
+    get:
+      security: []
+      summary: Health check
+      responses:
+        "200":
+          description: API is running
+  /api/auth/register:
+    post:
+      security: []
+      summary: Register a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User registered
+  /api/auth/login:
+    post:
+      security: []
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: JWT token returned
+  /api/departments:
+    get:
+      summary: List departments
+      responses:
+        "200":
+          description: Department list
+    post:
+      summary: Create department
+      requestBody:
+        $ref: "#/components/requestBodies/Department"
+      responses:
+        "201":
+          description: Department created
+  /api/departments/{department_id}:
+    get:
+      summary: Get department by id
+      parameters:
+        - $ref: "#/components/parameters/department_id"
+      responses:
+        "200":
+          description: Department found
+    patch:
+      summary: Update department
+      parameters:
+        - $ref: "#/components/parameters/department_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Department"
+      responses:
+        "200":
+          description: Department updated
+    delete:
+      summary: Delete department
+      parameters:
+        - $ref: "#/components/parameters/department_id"
+      responses:
+        "200":
+          description: Department deleted
+  /api/doctors:
+    get:
+      summary: List doctors
+      responses:
+        "200":
+          description: Doctor list
+    post:
+      summary: Create doctor profile
+      requestBody:
+        $ref: "#/components/requestBodies/Doctor"
+      responses:
+        "201":
+          description: Doctor created
+  /api/doctors/{doctor_id}:
+    get:
+      summary: Get doctor by id
+      parameters:
+        - $ref: "#/components/parameters/doctor_id"
+      responses:
+        "200":
+          description: Doctor found
+    patch:
+      summary: Update doctor
+      parameters:
+        - $ref: "#/components/parameters/doctor_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Doctor"
+      responses:
+        "200":
+          description: Doctor updated
+    delete:
+      summary: Delete doctor
+      parameters:
+        - $ref: "#/components/parameters/doctor_id"
+      responses:
+        "200":
+          description: Doctor deleted
+  /api/nurses:
+    get:
+      summary: List nurses
+      responses:
+        "200":
+          description: Nurse list
+    post:
+      summary: Create nurse profile
+      requestBody:
+        $ref: "#/components/requestBodies/Nurse"
+      responses:
+        "201":
+          description: Nurse created
+  /api/nurses/{nurse_id}:
+    get:
+      summary: Get nurse by id
+      parameters:
+        - $ref: "#/components/parameters/nurse_id"
+      responses:
+        "200":
+          description: Nurse found
+    patch:
+      summary: Update nurse
+      parameters:
+        - $ref: "#/components/parameters/nurse_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Nurse"
+      responses:
+        "200":
+          description: Nurse updated
+    delete:
+      summary: Delete nurse
+      parameters:
+        - $ref: "#/components/parameters/nurse_id"
+      responses:
+        "200":
+          description: Nurse deleted
+  /api/patients:
+    get:
+      summary: List patients
+      responses:
+        "200":
+          description: Patient list
+    post:
+      summary: Create patient profile
+      requestBody:
+        $ref: "#/components/requestBodies/Patient"
+      responses:
+        "201":
+          description: Patient created
+  /api/patients/{patient_id}:
+    get:
+      summary: Get patient by id
+      parameters:
+        - $ref: "#/components/parameters/patient_id"
+      responses:
+        "200":
+          description: Patient found
+    patch:
+      summary: Update patient
+      parameters:
+        - $ref: "#/components/parameters/patient_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Patient"
+      responses:
+        "200":
+          description: Patient updated
+    delete:
+      summary: Delete patient
+      parameters:
+        - $ref: "#/components/parameters/patient_id"
+      responses:
+        "200":
+          description: Patient deleted
+  /api/rooms:
+    get:
+      summary: List rooms
+      responses:
+        "200":
+          description: Room list
+    post:
+      summary: Create room
+      requestBody:
+        $ref: "#/components/requestBodies/Room"
+      responses:
+        "201":
+          description: Room created
+  /api/rooms/{room_number}:
+    get:
+      summary: Get room by id
+      parameters:
+        - $ref: "#/components/parameters/room_number"
+      responses:
+        "200":
+          description: Room found
+    patch:
+      summary: Update room
+      parameters:
+        - $ref: "#/components/parameters/room_number"
+      requestBody:
+        $ref: "#/components/requestBodies/Room"
+      responses:
+        "200":
+          description: Room updated
+    delete:
+      summary: Delete room
+      parameters:
+        - $ref: "#/components/parameters/room_number"
+      responses:
+        "200":
+          description: Room deleted
+  /api/admissions:
+    get:
+      summary: List admissions
+      responses:
+        "200":
+          description: Admission list
+    post:
+      summary: Create admission
+      requestBody:
+        $ref: "#/components/requestBodies/Admission"
+      responses:
+        "201":
+          description: Admission created
+  /api/admissions/{admission_id}:
+    get:
+      summary: Get admission by id
+      parameters:
+        - $ref: "#/components/parameters/admission_id"
+      responses:
+        "200":
+          description: Admission found
+    patch:
+      summary: Update admission
+      parameters:
+        - $ref: "#/components/parameters/admission_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Admission"
+      responses:
+        "200":
+          description: Admission updated
+    delete:
+      summary: Delete admission
+      parameters:
+        - $ref: "#/components/parameters/admission_id"
+      responses:
+        "200":
+          description: Admission deleted
+  /api/treatments:
+    get:
+      summary: List treatments
+      responses:
+        "200":
+          description: Treatment list
+    post:
+      summary: Create treatment
+      requestBody:
+        $ref: "#/components/requestBodies/Treatment"
+      responses:
+        "201":
+          description: Treatment created
+  /api/treatments/{treatment_id}:
+    get:
+      summary: Get treatment by id
+      parameters:
+        - $ref: "#/components/parameters/treatment_id"
+      responses:
+        "200":
+          description: Treatment found
+    patch:
+      summary: Update treatment
+      parameters:
+        - $ref: "#/components/parameters/treatment_id"
+      requestBody:
+        $ref: "#/components/requestBodies/Treatment"
+      responses:
+        "200":
+          description: Treatment updated
+    delete:
+      summary: Delete treatment
+      parameters:
+        - $ref: "#/components/parameters/treatment_id"
+      responses:
+        "200":
+          description: Treatment deleted
+  /api/bills:
+    get:
+      summary: List bills
+      responses:
+        "200":
+          description: Bill list
+    post:
+      summary: Create bill
+      requestBody:
+        $ref: "#/components/requestBodies/Bill"
+      responses:
+        "201":
+          description: Bill created
+  /api/bills/{bill_number}:
+    get:
+      summary: Get bill by id
+      parameters:
+        - $ref: "#/components/parameters/bill_number"
+      responses:
+        "200":
+          description: Bill found
+    patch:
+      summary: Update bill
+      parameters:
+        - $ref: "#/components/parameters/bill_number"
+      requestBody:
+        $ref: "#/components/requestBodies/Bill"
+      responses:
+        "200":
+          description: Bill updated
+    delete:
+      summary: Delete bill
+      parameters:
+        - $ref: "#/components/parameters/bill_number"
+      responses:
+        "200":
+          description: Bill deleted
+  /api/nurse-room-assignments:
+    get:
+      summary: List nurse room assignments
+      responses:
+        "200":
+          description: Assignment list
+    post:
+      summary: Assign nurse to room
+      requestBody:
+        $ref: "#/components/requestBodies/NurseRoomAssignment"
+      responses:
+        "201":
+          description: Assignment created
+  /api/nurse-room-assignments/{assignment_id}:
+    get:
+      summary: Get assignment by id
+      parameters:
+        - $ref: "#/components/parameters/assignment_id"
+      responses:
+        "200":
+          description: Assignment found
+    patch:
+      summary: Update assignment
+      parameters:
+        - $ref: "#/components/parameters/assignment_id"
+      requestBody:
+        $ref: "#/components/requestBodies/NurseRoomAssignment"
+      responses:
+        "200":
+          description: Assignment updated
+    delete:
+      summary: Delete assignment
+      parameters:
+        - $ref: "#/components/parameters/assignment_id"
+      responses:
+        "200":
+          description: Assignment deleted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    department_id: { name: department_id, in: path, required: true, schema: { type: string, format: uuid } }
+    doctor_id: { name: doctor_id, in: path, required: true, schema: { type: string, format: uuid } }
+    nurse_id: { name: nurse_id, in: path, required: true, schema: { type: string, format: uuid } }
+    patient_id: { name: patient_id, in: path, required: true, schema: { type: string, format: uuid } }
+    room_number: { name: room_number, in: path, required: true, schema: { type: string, format: uuid } }
+    admission_id: { name: admission_id, in: path, required: true, schema: { type: string, format: uuid } }
+    treatment_id: { name: treatment_id, in: path, required: true, schema: { type: string, format: uuid } }
+    bill_number: { name: bill_number, in: path, required: true, schema: { type: string, format: uuid } }
+    assignment_id: { name: assignment_id, in: path, required: true, schema: { type: string, format: uuid } }
+  requestBodies:
+    Department:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Department"
+    Doctor:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Doctor"
+    Nurse:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Nurse"
+    Patient:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Patient"
+    Room:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Room"
+    Admission:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Admission"
+    Treatment:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Treatment"
+    Bill:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Bill"
+    NurseRoomAssignment:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/NurseRoomAssignment"
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [full_name, email, password, role]
+      properties:
+        full_name: { type: string, example: Admin User }
+        email: { type: string, example: admin@example.com }
+        password: { type: string, example: "123456" }
+        role: { type: string, enum: [ADMIN, DOCTOR, NURSE, PATIENT] }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, example: admin@example.com }
+        password: { type: string, example: "123456" }
+    Department:
+      type: object
+      required: [name, location, contact_phone]
+      properties:
+        name: { type: string, example: Cardiology }
+        location: { type: string, example: Block A }
+        contact_phone: { type: string, example: "03001234567" }
+    Doctor:
+      type: object
+      required: [user_id, full_name, specialization, years_of_experience, contact_number, department_id]
+      properties:
+        user_id: { type: string, format: uuid }
+        full_name: { type: string, example: Dr Ali }
+        specialization: { type: string, example: Cardiologist }
+        years_of_experience: { type: integer, example: 5 }
+        contact_number: { type: string, example: "03001234567" }
+        department_id: { type: string, format: uuid }
+    Nurse:
+      type: object
+      required: [user_id, name, shift_timing, contact_number, department_id]
+      properties:
+        user_id: { type: string, format: uuid }
+        name: { type: string, example: Sara }
+        shift_timing: { type: string, example: Morning }
+        contact_number: { type: string, example: "03001234567" }
+        department_id: { type: string, format: uuid }
+    Patient:
+      type: object
+      required: [user_id, name, date_of_birth, gender, address, phone_number]
+      properties:
+        user_id: { type: string, format: uuid }
+        name: { type: string, example: Ahmed }
+        date_of_birth: { type: string, format: date, example: "2000-01-01" }
+        gender: { type: string, example: Male }
+        address: { type: string, example: Lahore }
+        phone_number: { type: string, example: "03001234567" }
+    Room:
+      type: object
+      required: [room_type, daily_charge_rate]
+      properties:
+        room_type: { type: string, example: Private }
+        daily_charge_rate: { type: number, example: 5000 }
+    Admission:
+      type: object
+      required: [admission_date, patient_id, room_number]
+      properties:
+        admission_date: { type: string, format: date, example: "2026-05-15" }
+        discharge_date: { type: string, format: date, nullable: true, example: "2026-05-20" }
+        patient_id: { type: string, format: uuid }
+        room_number: { type: string, format: uuid }
+    Treatment:
+      type: object
+      required: [treatment_date, diagnosis, prescribed_medication, doctor_id, patient_id]
+      properties:
+        treatment_date: { type: string, format: date, example: "2026-05-15" }
+        diagnosis: { type: string, example: Fever }
+        prescribed_medication: { type: string, example: Paracetamol }
+        doctor_id: { type: string, format: uuid }
+        patient_id: { type: string, format: uuid }
+    Bill:
+      type: object
+      required: [total_amount, payment_status, date_issued, patient_id]
+      properties:
+        total_amount: { type: number, example: 12000 }
+        payment_status: { type: string, example: PAID }
+        date_issued: { type: string, format: date, example: "2026-05-15" }
+        patient_id: { type: string, format: uuid }
+    NurseRoomAssignment:
+      type: object
+      required: [nurse_id, room_number]
+      properties:
+        nurse_id: { type: string, format: uuid }
+        room_number: { type: string, format: uuid }
